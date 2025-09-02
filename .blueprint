@@ -1,0 +1,22 @@
+created:
+    - database/factories/MemberFactory.php
+    - database/factories/MembershipInfoFactory.php
+    - database/factories/MembershipDetailFactory.php
+    - database/factories/DailyWorkoutProgressTrackingFactory.php
+    - database/migrations/2025_09_02_083242_create_members_table.php
+    - database/migrations/2025_09_02_083243_create_membership_infos_table.php
+    - database/migrations/2025_09_02_083244_create_membership_details_table.php
+    - database/migrations/2025_09_02_083245_create_daily_workout_progress_trackings_table.php
+    - database/migrations/2025_09_02_083246_create_member_membership__info_table.php
+    - database/migrations/2025_09_02_083247_create_member_membership__detail__info_table.php
+    - database/migrations/2025_09_02_083248_create_daily__workout__progress__tracking_member_table.php
+    - app/Models/Member.php
+    - app/Models/MembershipInfo.php
+    - app/Models/MembershipDetail.php
+    - app/Models/DailyWorkoutProgressTracking.php
+models:
+    User: { name: string, email: string, email_verified_at: 'timestamp nullable', password: string, remember_token: 'string:100 nullable' }
+    Member: { name: string, gender: string, dob: string, email: string, contact_no: string, emergency_no: string, address: longtext, other_info: longtext, role: string, created_at: string, updated_at: string, relationships: { belongsToMany: 'Membership_Info, Membership_Detail_Info, Daily_Workout_Progress_Tracking' } }
+    MembershipInfo: { member_id: unsignedInteger, membership_type: string, start_date: datetime, end_date: datetime, payment: string, trainer_id: 'unsignedInteger nullable', relationships: { belongsTo: Member } }
+    MembershipDetail: { body_weight: string, height: string, bmi: string, fat: string, muscle: string, wcal_measurement: longtext, blood_pressure: string, goal: string, medical: 'string nullable', member_id: unsignedInteger, relationships: { belongsTo: Member } }
+    DailyWorkoutProgressTracking: { workout_plan: string, exercise_time: string, calories_burned: string, photo: string, member_id: unsignedInteger, relationships: { belongsTo: Member } }

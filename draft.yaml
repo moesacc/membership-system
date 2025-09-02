@@ -1,0 +1,49 @@
+models:
+  Member:
+    name: string
+    gender: string
+    dob: string
+    email: string
+    contact_no: string
+    emergency_no: string
+    address: longtext
+    other_info: longtext
+    role: string
+    created_at: string
+    updated_at: string
+    relationships:
+      belongsToMany: Membership_Info, Membership_Detail_Info, Daily_Workout_Progress_Tracking
+
+  MembershipInfo:
+    member_id: unsignedInteger
+    membership_type: string
+    start_date: datetime
+    end_date: datetime
+    payment: string
+    trainer_id: unsignedInteger nullable
+    relationships:
+      belongsTo: Member
+
+  MembershipDetail:
+    body_weight: string
+    height: string
+    bmi: string
+    fat: string
+    muscle: string
+    wcal_measurement: longtext
+    blood_pressure: string
+    goal: string
+    medical: string nullable
+    member_id: unsignedInteger
+    relationships:
+      belongsTo: Member
+
+  DailyWorkoutProgressTracking:
+    workout_plan: string
+    exercise_time: string
+    calories_burned: string
+    photo: string
+    member_id: unsignedInteger
+    relationships:
+      belongsTo: Member
+
