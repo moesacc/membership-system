@@ -18,9 +18,9 @@ return new class extends Migration
             $table->string('dob');
             $table->string('email');
             $table->string('contact_no');
-            $table->string('emergency_no');
+            $table->string('emergency_no')->nullable();
             $table->longText('address');
-            $table->longText('other_info');
+            $table->longText('other_info')->nullable();
             $table->string('role');
             $table->timestamps();
         });

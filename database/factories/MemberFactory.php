@@ -30,8 +30,6 @@ class MemberFactory extends Factory
             'address' => fake()->text(),
             'other_info' => fake()->text(),
             'role' => fake()->word(),
-            'created_at' => fake()->word(),
-            'updated_at' => fake()->word(),
         ];
     }
 }

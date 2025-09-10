@@ -5,12 +5,10 @@ models:
     dob: string
     email: string
     contact_no: string
-    emergency_no: string
+    emergency_no: string nullable
     address: longtext
-    other_info: longtext
+    other_info: longtext nullable
     role: string
-    created_at: string
-    updated_at: string
     relationships:
       belongsToMany: Membership_Info, Membership_Detail_Info, Daily_Workout_Progress_Tracking
 

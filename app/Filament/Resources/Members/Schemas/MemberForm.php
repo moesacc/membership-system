@@ -2,6 +2,10 @@
 
 namespace App\Filament\Resources\Members\Schemas;
 
+use App\Enums\RoleEnum;
+use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\MarkdownEditor;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Schemas\Schema;
@@ -14,26 +18,31 @@ class MemberForm
             ->components([
                 TextInput::make('name')
                     ->required(),
-                TextInput::make('gender')
+                Select::make('gender')
+                    ->options([
+                        'male' => 'Male',
+                        'female' => 'Female',
+                    ])
                     ->required(),
-                TextInput::make('dob')
+                DatePicker::make('dob')
                     ->required(),
                 TextInput::make('email')
                     ->label('Email address')
                     ->email()
                     ->required(),
                 TextInput::make('contact_no')
+                    ->numeric()
                     ->required(),
                 TextInput::make('emergency_no')
-                    ->required(),
+                    ->numeric(),
                 Textarea::make('address')
                     ->required()
                     ->columnSpanFull(),
-                Textarea::make('other_info')
-                    ->required()
+                MarkdownEditor::make('other_info')
                     ->columnSpanFull(),
-                TextInput::make('role')
-                    ->required(),
+                Select::make('role')
+                    ->options(RoleEnum::class)
+                    ->required()
             ]);
     }
 }
