@@ -29,7 +29,6 @@ class MemberFactory extends Factory
             'emergency_no' => fake()->word(),
             'address' => fake()->text(),
             'other_info' => fake()->text(),
-            'role' => fake()->word(),
         ];
     }
 }

@@ -21,7 +21,6 @@ return new class extends Migration
             $table->string('emergency_no')->nullable();
             $table->longText('address');
             $table->longText('other_info')->nullable();
-            $table->string('role');
             $table->timestamps();
         });
     }

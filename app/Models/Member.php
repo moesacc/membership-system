@@ -24,7 +24,6 @@ class Member extends Model
         'emergency_no',
         'address',
         'other_info',
-        'role',
     ];
 
     /**

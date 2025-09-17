@@ -40,9 +40,6 @@ class MemberForm
                     ->columnSpanFull(),
                 MarkdownEditor::make('other_info')
                     ->columnSpanFull(),
-                Select::make('role')
-                    ->options(RoleEnum::class)
-                    ->required()
             ]);
     }
 }

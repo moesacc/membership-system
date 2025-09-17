@@ -27,8 +27,6 @@ class MembersTable
                     ->searchable(),
                 TextColumn::make('emergency_no')
                     ->searchable(),
-                TextColumn::make('role')
-                    ->searchable(),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

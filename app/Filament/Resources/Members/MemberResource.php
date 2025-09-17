@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Members;
 
+use App\Enums\NavigationGroup;
 use App\Filament\Resources\Members\Pages\CreateMember;
 use App\Filament\Resources\Members\Pages\EditMember;
 use App\Filament\Resources\Members\Pages\ListMembers;
@@ -17,7 +18,7 @@ use Filament\Tables\Table;
 class MemberResource extends Resource
 {
     protected static ?string $model = Member::class;
-
+    protected static string | \UnitEnum | null $navigationGroup = NavigationGroup::General;
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static ?string $recordTitleAttribute = 'Member';

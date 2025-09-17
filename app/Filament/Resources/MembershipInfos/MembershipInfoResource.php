@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\MembershipInfos;
 
+use App\Enums\NavigationGroup;
 use App\Filament\Resources\MembershipInfos\Pages\CreateMembershipInfo;
 use App\Filament\Resources\MembershipInfos\Pages\EditMembershipInfo;
 use App\Filament\Resources\MembershipInfos\Pages\ListMembershipInfos;
@@ -17,7 +18,7 @@ use Filament\Tables\Table;
 class MembershipInfoResource extends Resource
 {
     protected static ?string $model = MembershipInfo::class;
-
+    protected static string | \UnitEnum | null $navigationGroup = NavigationGroup::General;
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static ?string $recordTitleAttribute = 'MembershipInfo';
