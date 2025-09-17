@@ -48,4 +48,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    // public function canAccessFilament(): bool
+    // {
+    //     return $this->hasRole(['Admin', 'Staff']);
+    // }
 }
