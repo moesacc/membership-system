@@ -16,7 +16,7 @@ class RolesTable
         return $table
             ->columns([
                 TextColumn::make('name')->searchable(),
-                TextColumn::make('permissions.name')->label('Permissions'),
+                // TextColumn::make('permissions.name')->label('Permissions'),
             ])
             ->filters([
                 //
